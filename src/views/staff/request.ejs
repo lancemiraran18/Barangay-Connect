@@ -1,0 +1,65 @@
+<%- include('../partials/head') %>
+<%- include('../partials/staff-top') %>
+
+<a class="back" href="/staff">Back to requests</a>
+<div class="page-head">
+  <div>
+    <h1><%= fmt.TYPES[r.type].label %></h1>
+    <p class="muted"><%= r.ref_no %></p>
+  </div>
+  <%- include('../partials/pill', { s: r.status, label: fmt.REQUEST_STATUS[r.status] }) %>
+</div>
+
+<div class="split">
+  <section class="panel">
+    <h2>Request details</h2>
+    <dl class="facts">
+      <dt>Resident</dt><dd><a href="/staff/residents/<%= r.resident.id %>"><%= r.resident.full_name %></a></dd>
+      <dt>Mobile</dt><dd><%= r.resident.mobile %></dd>
+      <dt>Address</dt><dd><%= r.resident.address %></dd>
+      <dt>Living here since</dt><dd><%= r.resident.resident_since %></dd>
+      <dt>Purpose</dt><dd><%= r.purpose %></dd>
+      <dt>Submitted</dt><dd><%= fmt.dateTime(r.created_at) %></dd>
+      <% if (r.reviewed_at) { %><dt>Reviewed</dt><dd><%= fmt.dateTime(r.reviewed_at) %> by <%= r.reviewer ? r.reviewer.full_name : 'staff' %></dd><% } %>
+      <% if (r.remarks) { %><dt>Rejection reason</dt><dd><%= r.remarks %></dd><% } %>
+      <% if (r.sms_status) { %><dt>SMS to resident</dt><dd><%= fmt.SMS_STATUS[r.sms_status] %></dd><% } %>
+      <% if (r.released_at) { %><dt>Released</dt><dd><%= fmt.dateTime(r.released_at) %></dd><% } %>
+    </dl>
+  </section>
+
+  <aside class="panel">
+    <h2>Actions</h2>
+    <% if (r.status === 'pending') { %>
+      <% if (r.type === 'clearance') { %>
+        <p class="note">This certificate states that the resident has no derogatory record. Check barangay records before you approve.</p>
+      <% } %>
+      <form method="post" action="/staff/requests/<%= r.id %>/approve" data-confirm="Approve this request and text the resident?">
+        <button class="btn btn--primary btn--block">Approve and notify</button>
+      </form>
+      <details class="reject">
+        <summary class="btn btn--ghost btn--block">Reject request</summary>
+        <form method="post" action="/staff/requests/<%= r.id %>/reject">
+          <div class="field">
+            <label for="reason">Reason (the resident will see this)</label>
+            <textarea id="reason" name="reason" rows="3" maxlength="300" required></textarea>
+          </div>
+          <button class="btn btn--danger btn--block">Confirm rejection</button>
+        </form>
+      </details>
+    <% } else if (r.status === 'approved') { %>
+      <p>Print the certificate, then have it signed and sealed. Mark it released once the resident has claimed it.</p>
+      <a class="btn btn--primary btn--block" href="/staff/requests/<%= r.id %>/print" target="_blank" rel="noopener">Print certificate</a>
+      <form method="post" action="/staff/requests/<%= r.id %>/release" data-confirm="Mark as released? Do this after the resident has claimed the signed certificate.">
+        <button class="btn btn--ghost btn--block">Mark as released</button>
+      </form>
+    <% } else if (r.status === 'released') { %>
+      <p>This certificate has been released.</p>
+      <a class="btn btn--ghost btn--block" href="/staff/requests/<%= r.id %>/print" target="_blank" rel="noopener">Print again</a>
+    <% } else { %>
+      <p class="muted">This request was rejected. No further action.</p>
+    <% } %>
+  </aside>
+</div>
+
+<%- include('../partials/staff-bottom') %>
+<%- include('../partials/foot') %>

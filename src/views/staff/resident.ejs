@@ -1,0 +1,64 @@
+<%- include('../partials/head') %>
+<%- include('../partials/staff-top') %>
+
+<a class="back" href="/staff/residents">Back to residents</a>
+<div class="page-head">
+  <h1><%= a.full_name %></h1>
+  <%- include('../partials/pill', { s: a.status, label: fmt.ACCOUNT_STATUS[a.status] }) %>
+</div>
+
+<div class="split">
+  <div class="stack">
+    <section class="panel">
+      <h2>Details</h2>
+      <dl class="facts">
+        <dt>Email</dt><dd><%= a.email %></dd>
+        <dt>Mobile</dt><dd><%= a.mobile %></dd>
+        <dt>Address</dt><dd><%= a.address %></dd>
+        <dt>Birthdate</dt><dd><%= fmt.date(a.birthdate) %></dd>
+        <dt>Sex</dt><dd><%= a.sex %></dd>
+        <dt>Civil status</dt><dd><%= a.civil_status %></dd>
+        <dt>Living here since</dt><dd><%= a.resident_since %></dd>
+        <dt>Registered</dt><dd><%= fmt.dateTime(a.created_at) %></dd>
+        <% if (a.status === 'verified') { %><dt>Verified</dt><dd><%= fmt.dateTime(a.verified_at) %></dd><% } %>
+        <% if (a.status === 'rejected') { %><dt>Rejection reason</dt><dd><%= a.reject_reason %></dd><% } %>
+      </dl>
+    </section>
+    <section class="panel">
+      <h2>Valid ID</h2>
+      <% if (photoUrl) { %>
+        <img class="id-photo" src="<%= photoUrl %>" alt="ID photo submitted by <%= a.full_name %>">
+        <p class="muted"><a href="<%= photoUrl %>" target="_blank" rel="noopener">Open full size</a>. The link expires in 5 minutes.</p>
+      <% } else { %>
+        <p class="muted">The ID photo could not be loaded. Reload the page.</p>
+      <% } %>
+    </section>
+  </div>
+
+  <aside class="panel">
+    <h2>Verification</h2>
+    <% if (a.status !== 'verified') { %>
+      <p>Check that the name and address on the ID match the details here.</p>
+      <form method="post" action="/staff/residents/<%= a.id %>/verify">
+        <button class="btn btn--primary btn--block">Verify account</button>
+      </form>
+    <% } else { %>
+      <p class="muted">This account is verified.</p>
+    <% } %>
+    <% if (a.status === 'pending') { %>
+      <details class="reject">
+        <summary class="btn btn--ghost btn--block">Reject account</summary>
+        <form method="post" action="/staff/residents/<%= a.id %>/reject">
+          <div class="field">
+            <label for="reason">Reason (the resident will see this)</label>
+            <textarea id="reason" name="reason" rows="3" maxlength="300" required></textarea>
+          </div>
+          <button class="btn btn--danger btn--block">Confirm rejection</button>
+        </form>
+      </details>
+    <% } %>
+  </aside>
+</div>
+
+<%- include('../partials/staff-bottom') %>
+<%- include('../partials/foot') %>

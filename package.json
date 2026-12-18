@@ -1,0 +1,25 @@
+{
+  "name": "barangayconnect",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Certificate request and issuance system for barangay offices, with QR code verification and SMS notification.",
+  "main": "src/server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "create-staff": "node scripts/create-staff.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "bcryptjs": "^3.0.2",
+    "cookie-session": "^2.1.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "multer": "^2.0.2",
+    "qrcode": "^1.5.4"
+  }
+}

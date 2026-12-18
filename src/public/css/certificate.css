@@ -1,0 +1,52 @@
+/* The printed certificate. Loaded after app.css, so it overrides the page background. */
+
+:root { --navy: #16263b; --gold: #b88a1e; }
+
+.cert-page { background: #e6e9ee; font-family: "Libre Baskerville", Georgia, "Times New Roman", serif; color: #111; }
+
+.cert-bar { display: flex; gap: .75rem; width: min(100%, 190mm); margin: 1rem auto; padding-inline: 1rem; font-family: var(--font); }
+
+.sheet { width: min(100%, 190mm); margin: 0 auto 2rem; padding: 10mm; background: #fff; }
+.frame { padding: 2mm; border: 2px solid var(--navy); }
+.frame__in { display: flex; flex-direction: column; min-height: 215mm; padding: 12mm 14mm 10mm; border: 1px solid var(--gold); }
+
+.cert__head { text-align: center; line-height: 1.35; }
+.cert__head p { margin: 0 auto; max-width: none; font-size: 10.5pt; }
+.cert__brgy { margin-top: .25rem !important; font-size: 14pt !important; font-weight: 700; }
+.cert__office { font-style: italic; }
+
+.cert__title {
+  margin: 9mm 0 8mm; padding-bottom: 4mm; text-align: center;
+  font-size: 21pt; font-weight: 700; letter-spacing: .01em; border-bottom: 1px solid var(--gold);
+}
+
+.cert__body { font-size: 11.5pt; line-height: 1.85; }
+.cert__body p { margin: 0 0 5mm; max-width: none; text-indent: 12mm; }
+.cert__body .cert__to { text-indent: 0; font-weight: 700; }
+.cert__name { letter-spacing: .02em; }
+
+.cert__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 10mm; margin-top: auto; padding-top: 10mm; }
+.cert__qr { width: 38mm; font-size: 8pt; line-height: 1.35; }
+.cert__qr p { margin: 1mm 0 0; max-width: none; }
+.cert__qr-img svg { display: block; width: 32mm; height: 32mm; }
+.cert__url { font-size: 6pt; word-break: break-all; color: #444; }
+
+.cert__sign { width: 70mm; text-align: center; font-size: 10.5pt; line-height: 1.4; }
+.cert__line { margin-bottom: 1.5mm; border-bottom: 1px solid #111; height: 16mm; }
+.cert__sign p { margin: 0; max-width: none; }
+
+.cert__note { margin: 8mm 0 0; max-width: none; text-align: center; font-size: 8pt; font-style: italic; color: #333; }
+
+@media (max-width: 40rem) {
+  .sheet { padding: 3mm; }
+  .frame__in { padding: 8mm 6mm; min-height: 0; }
+  .cert__foot { flex-direction: column; align-items: center; }
+}
+
+@media print {
+  @page { margin: 10mm; }
+  .cert-page { background: #fff; }
+  .sheet { width: 100%; margin: 0; padding: 0; }
+  .frame__in { min-height: 235mm; }
+  .cert__qr-img svg { width: 32mm; height: 32mm; }
+}

@@ -1,0 +1,17 @@
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <%- include('brand') %>
+    <nav class="topbar__nav" aria-label="Main">
+      <a href="/resident" <%- locals.active === 'requests' ? 'aria-current="page"' : '' %>>My requests</a>
+      <% if (user.status === 'verified') { %>
+        <a href="/resident/new" <%- locals.active === 'new' ? 'aria-current="page"' : '' %>>New request</a>
+      <% } %>
+    </nav>
+    <form class="topbar__user" method="post" action="/logout">
+      <span><%= user.full_name %></span>
+      <button class="btn btn--ghost btn--sm">Log out</button>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap page">
+<%- include('flash') %>

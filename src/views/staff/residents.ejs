@@ -1,0 +1,46 @@
+<%- include('../partials/head') %>
+<%- include('../partials/staff-top') %>
+
+<div class="page-head"><h1>Residents</h1></div>
+
+<form class="toolbar" method="get" action="/staff/residents">
+  <input type="hidden" name="status" value="<%= status %>">
+  <div class="field field--inline">
+    <label for="q">Search</label>
+    <input id="q" name="q" type="search" value="<%= q %>" placeholder="Name or mobile number">
+  </div>
+  <button class="btn btn--ghost">Search</button>
+</form>
+
+<nav class="tabs" aria-label="Filter by status">
+  <% Object.keys(counts).forEach((s) => { %>
+    <a href="/staff/residents?status=<%= s %>&q=<%= encodeURIComponent(q) %>" <%- status === s ? 'aria-current="page"' : '' %>><%= fmt.ACCOUNT_STATUS[s] %><span class="n">(<%= counts[s] %>)</span></a>
+  <% }) %>
+  <a href="/staff/residents?status=all&q=<%= encodeURIComponent(q) %>" <%- status === 'all' ? 'aria-current="page"' : '' %>>All<span class="n">(<%= total %>)</span></a>
+</nav>
+
+<% if (!rows.length) { %>
+  <div class="empty"><p><%= status === 'pending' && !q ? 'No accounts are waiting for verification.' : 'No residents match.' %></p></div>
+<% } else { %>
+  <div class="table-wrap">
+    <table class="table table--stack">
+      <thead>
+        <tr><th scope="col">Name</th><th scope="col">Mobile</th><th scope="col">Address</th><th scope="col">Registered</th><th scope="col">Status</th></tr>
+      </thead>
+      <tbody>
+        <% rows.forEach((a) => { %>
+          <tr>
+            <td data-label="Name"><a href="/staff/residents/<%= a.id %>"><%= a.full_name %></a></td>
+            <td data-label="Mobile"><%= a.mobile %></td>
+            <td data-label="Address"><%= a.address %></td>
+            <td data-label="Registered"><%= fmt.date(a.created_at) %></td>
+            <td data-label="Status"><%- include('../partials/pill', { s: a.status, label: fmt.ACCOUNT_STATUS[a.status] }) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/staff-bottom') %>
+<%- include('../partials/foot') %>

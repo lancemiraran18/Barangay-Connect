@@ -1,0 +1,22 @@
+<%- include('partials/head') %>
+<main id="main" class="center">
+  <%- include('partials/brand') %>
+  <% if (r) { %>
+    <div class="result result--ok">
+      <h1>This certificate is genuine.</h1>
+      <p>It was issued by <%= barangay.name %>. Check that the details below match the paper you were given.</p>
+      <dl class="facts">
+        <dt>Certificate</dt><dd><%= fmt.TYPES[r.type].label %></dd>
+        <dt>Issued to</dt><dd><%= r.resident.full_name %></dd>
+        <dt>Issued on</dt><dd><%= fmt.date(r.reviewed_at) %></dd>
+        <dt>Reference</dt><dd><%= r.ref_no %></dd>
+      </dl>
+    </div>
+  <% } else { %>
+    <div class="result result--bad">
+      <h1>No certificate matches this code.</h1>
+      <p>The code may be damaged or the certificate may not be genuine. Ask the barangay office to check it.</p>
+    </div>
+  <% } %>
+</main>
+<%- include('partials/foot') %>

@@ -1,0 +1,19 @@
+<%
+  const t = locals.type || 'text';
+  const err = errors[name];
+  const val = t === 'password' ? '' : (f[name] ?? '');
+  const described = [locals.hint ? `${name}-hint` : '', err ? `${name}-error` : ''].filter(Boolean).join(' ');
+%>
+<div class="field<%= err ? ' field--error' : '' %>">
+  <label for="<%= name %>"><%= label %></label>
+  <% if (locals.hint) { %><p class="field__hint" id="<%= name %>-hint"><%= hint %></p><% } %>
+  <input id="<%= name %>" name="<%= name %>" type="<%= t %>" value="<%= val %>"
+    <% if (locals.ac) { %>autocomplete="<%= ac %>"<% } %>
+    <% if (locals.maxlength) { %>maxlength="<%= maxlength %>"<% } %>
+    <% if (locals.inputmode) { %>inputmode="<%= inputmode %>"<% } %>
+    <% if (locals.max) { %>max="<%= max %>"<% } %>
+    required
+    <% if (described) { %>aria-describedby="<%= described %>"<% } %>
+    <% if (err) { %>aria-invalid="true"<% } %>>
+  <% if (err) { %><p class="field__error" id="<%= name %>-error"><%= err %></p><% } %>
+</div>

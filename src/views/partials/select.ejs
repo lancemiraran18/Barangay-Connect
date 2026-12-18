@@ -1,0 +1,9 @@
+<% const err = errors[name]; %>
+<div class="field<%= err ? ' field--error' : '' %>">
+  <label for="<%= name %>"><%= label %></label>
+  <select id="<%= name %>" name="<%= name %>" required <% if (err) { %>aria-invalid="true" aria-describedby="<%= name %>-error"<% } %>>
+    <option value="">Select</option>
+    <% options.forEach((o) => { %><option <%= f[name] === o ? 'selected' : '' %>><%= o %></option><% }) %>
+  </select>
+  <% if (err) { %><p class="field__error" id="<%= name %>-error"><%= err %></p><% } %>
+</div>

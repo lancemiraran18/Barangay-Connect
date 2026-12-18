@@ -1,0 +1,28 @@
+<%- include('../partials/head') %>
+<%- include('../partials/resident-top') %>
+
+<div class="page-head"><h1>New request</h1></div>
+
+<form class="panel form" method="post" action="/resident/new">
+  <fieldset class="choices<%= errors.type ? ' field--error' : '' %>">
+    <legend>Certificate</legend>
+    <% Object.entries(fmt.TYPES).forEach(([key, t]) => { %>
+      <label class="choice">
+        <input type="radio" name="type" value="<%= key %>" <%= f.type === key ? 'checked' : '' %> required>
+        <span><strong><%= t.label %></strong><small><%= t.hint %></small></span>
+      </label>
+    <% }) %>
+    <% if (errors.type) { %><p class="field__error" role="alert"><%= errors.type %></p><% } %>
+  </fieldset>
+
+  <%- include('../partials/field', { name: 'purpose', label: 'Purpose', maxlength: 120, hint: 'For example: job application, school enrollment, medical assistance.' }) %>
+
+  <p class="note">Staff review each request and print the certificate. You sign and claim it in person at the barangay hall.</p>
+  <div class="actions">
+    <button class="btn btn--primary">Submit request</button>
+    <a class="btn btn--ghost" href="/resident">Cancel</a>
+  </div>
+</form>
+
+<%- include('../partials/resident-bottom') %>
+<%- include('../partials/foot') %>

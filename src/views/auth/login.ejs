@@ -1,0 +1,28 @@
+<%- include('../partials/head') %>
+<div class="auth">
+  <section class="auth__intro">
+    <%- include('../partials/brand') %>
+    <div>
+      <h1>Request barangay certificates without the queue.</h1>
+      <p>Apply from your phone. We text you when your certificate is ready to claim.</p>
+      <ol class="steps">
+        <li>Create an account and upload a photo of your valid ID.</li>
+        <li>Barangay staff check your ID and verify your account.</li>
+        <li>Request a certificate online.</li>
+        <li>Claim and sign it at the barangay hall when you get the text.</li>
+      </ol>
+    </div>
+  </section>
+  <main id="main" class="auth__form">
+    <h2>Log in</h2>
+    <%- include('../partials/flash') %>
+    <% if (locals.error) { %><div class="notice notice--bad" role="alert"><%= error %></div><% } %>
+    <form method="post" action="/login">
+      <%- include('../partials/field', { name: 'email', label: 'Email', type: 'email', ac: 'username' }) %>
+      <%- include('../partials/field', { name: 'password', label: 'Password', type: 'password', ac: 'current-password' }) %>
+      <button class="btn btn--primary btn--block">Log in</button>
+    </form>
+    <p class="alt">New resident? <a href="/register">Create an account</a></p>
+  </main>
+</div>
+<%- include('../partials/foot') %>

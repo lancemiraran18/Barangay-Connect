@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= fmt.TYPES[r.type].label %> <%= r.ref_no %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/certificate.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body class="cert-page">
+  <div class="cert-bar noprint">
+    <button class="btn btn--primary" type="button" data-print>Print</button>
+    <a class="btn btn--ghost" href="<%= backUrl %>">Back to request</a>
+  </div>
+
+  <article class="sheet">
+    <div class="frame">
+      <div class="frame__in">
+        <header class="cert__head">
+          <p>Republic of the Philippines</p>
+          <p><%= barangay.province %></p>
+          <p><%= barangay.municipality %></p>
+          <p class="cert__brgy"><%= barangay.name %></p>
+          <p class="cert__office">Office of the Punong Barangay</p>
+        </header>
+
+        <h1 class="cert__title"><%= fmt.TYPES[r.type].label %></h1>
+
+        <div class="cert__body">
+          <p class="cert__to">To whom it may concern:</p>
+          <p>This is to certify that <strong class="cert__name"><%= r.resident.full_name.toUpperCase() %></strong><%= body %></p>
+          <p>This certification is issued upon the request of the above-named person for <%= r.purpose %>.</p>
+          <p><%= issued %></p>
+        </div>
+
+        <footer class="cert__foot">
+          <div class="cert__qr">
+            <div class="cert__qr-img" role="img" aria-label="QR code for verifying this certificate"><%- qrSvg %></div>
+            <p>Scan to verify.<br>Reference <%= r.ref_no %></p>
+            <p class="cert__url"><%= verifyUrl %></p>
+          </div>
+          <div class="cert__sign">
+            <div class="cert__line"></div>
+            <p><strong><%= barangay.captain %></strong><br>Punong Barangay</p>
+          </div>
+        </footer>
+        <p class="cert__note">Not valid without the signature and dry seal of the barangay.</p>
+      </div>
+    </div>
+  </article>
+</body>
+</html>

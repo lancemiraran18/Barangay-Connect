@@ -1,0 +1,44 @@
+<%- include('../partials/head') %>
+<div class="auth">
+  <section class="auth__intro">
+    <%- include('../partials/brand') %>
+    <div>
+      <h1>Create your resident account.</h1>
+      <p>Use the same name and address that appear on your ID. Staff compare the two before they verify you.</p>
+      <p>Your ID photo is private. Only barangay staff can open it.</p>
+    </div>
+  </section>
+  <main id="main" class="auth__form">
+    <h2>Resident details</h2>
+    <form method="post" action="/register" enctype="multipart/form-data">
+      <%- include('../partials/field', { name: 'full_name', label: 'Full name', ac: 'name', hint: 'First name, middle name, last name.' }) %>
+      <div class="grid-2">
+        <%- include('../partials/field', { name: 'birthdate', label: 'Birthdate', type: 'date', ac: 'bday', max: new Date().toISOString().slice(0, 10) }) %>
+        <%- include('../partials/field', { name: 'resident_since', label: 'Living here since', inputmode: 'numeric', maxlength: 4, hint: 'Year, like 2015.' }) %>
+        <%- include('../partials/select', { name: 'sex', label: 'Sex', options: SEX }) %>
+        <%- include('../partials/select', { name: 'civil_status', label: 'Civil status', options: CIVIL }) %>
+      </div>
+      <%- include('../partials/field', { name: 'address', label: 'Address in this barangay', ac: 'street-address', hint: 'House number and street or purok.' }) %>
+      <%- include('../partials/field', { name: 'mobile', label: 'Mobile number', type: 'tel', ac: 'tel', inputmode: 'tel', hint: 'We send a text here when your certificate is ready.' }) %>
+
+      <h2 class="form-break">Account</h2>
+      <%- include('../partials/field', { name: 'email', label: 'Email', type: 'email', ac: 'email' }) %>
+      <div class="grid-2">
+        <%- include('../partials/field', { name: 'password', label: 'Password', type: 'password', ac: 'new-password', hint: 'At least 8 characters.' }) %>
+        <%- include('../partials/field', { name: 'confirm', label: 'Confirm password', type: 'password', ac: 'new-password' }) %>
+      </div>
+
+      <h2 class="form-break">Valid ID</h2>
+      <div class="field<%= errors.id_photo ? ' field--error' : '' %>">
+        <label for="id_photo">Photo of your ID</label>
+        <p class="field__hint" id="id_photo-hint">A government-issued ID that shows your name and address. JPG, PNG or WebP, up to 5 MB.</p>
+        <input id="id_photo" name="id_photo" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="id_photo-hint<%= errors.id_photo ? ' id_photo-error' : '' %>">
+        <% if (errors.id_photo) { %><p class="field__error" id="id_photo-error"><%= errors.id_photo %></p><% } %>
+      </div>
+
+      <button class="btn btn--primary btn--block">Create account</button>
+    </form>
+    <p class="alt">Already registered? <a href="/login">Log in</a></p>
+  </main>
+</div>
+<%- include('../partials/foot') %>

@@ -1,0 +1,66 @@
+<%- include('../partials/head') %>
+<%- include('../partials/resident-top') %>
+
+<div class="page-head">
+  <h1>My requests</h1>
+  <% if (user.status === 'verified') { %><a class="btn btn--primary" href="/resident/new">New request</a><% } %>
+</div>
+
+<% if (user.status === 'pending') { %>
+  <div class="notice notice--warn">
+    <strong>Your account is waiting for verification.</strong>
+    Staff are checking your ID. You can request certificates once your account is verified.
+  </div>
+<% } else if (user.status === 'rejected') { %>
+  <div class="notice notice--bad">
+    <strong>Your account was not verified.</strong>
+    <%= user.reject_reason %>
+    <form class="inline-form" method="post" action="/resident/id" enctype="multipart/form-data">
+      <div class="field">
+        <label for="id_photo">Upload a new photo of your ID</label>
+        <input id="id_photo" name="id_photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+      </div>
+      <button class="btn btn--primary">Send for verification</button>
+    </form>
+  </div>
+<% } %>
+
+<% if (!requests.length) { %>
+  <div class="empty">
+    <h2>No requests yet</h2>
+    <% if (user.status === 'verified') { %>
+      <p>Choose the certificate you need and tell us what it is for.</p>
+      <a class="btn btn--primary" href="/resident/new">Request a certificate</a>
+    <% } else { %>
+      <p>Your requests will appear here once your account is verified.</p>
+    <% } %>
+  </div>
+<% } else { %>
+  <div class="table-wrap">
+    <table class="table table--stack">
+      <thead>
+        <tr><th scope="col">Reference</th><th scope="col">Certificate</th><th scope="col">Purpose</th><th scope="col">Submitted</th><th scope="col">Status</th></tr>
+      </thead>
+      <tbody>
+        <% requests.forEach((r) => { %>
+          <tr>
+            <td data-label="Reference"><%= r.ref_no %></td>
+            <td data-label="Certificate"><%= fmt.TYPES[r.type].label %></td>
+            <td data-label="Purpose"><%= r.purpose %></td>
+            <td data-label="Submitted"><%= fmt.date(r.created_at) %></td>
+            <td data-label="Status">
+              <div>
+                <%- include('../partials/pill', { s: r.status, label: fmt.REQUEST_STATUS[r.status] }) %>
+                <% if (r.status === 'approved') { %><p class="cell-note">Claim and sign it at the barangay hall. Bring a valid ID.</p><% } %>
+                <% if (r.status === 'rejected') { %><p class="cell-note">Reason: <%= r.remarks %></p><% } %>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/resident-bottom') %>
+<%- include('../partials/foot') %>

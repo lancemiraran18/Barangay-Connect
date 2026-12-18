@@ -1,0 +1,17 @@
+<div class="shell">
+  <aside class="side">
+    <%- include('brand') %>
+    <nav class="side__nav" aria-label="Staff">
+      <a href="/staff" <%- locals.active === 'requests' ? 'aria-current="page"' : '' %>>Requests</a>
+      <a href="/staff/residents" <%- locals.active === 'residents' ? 'aria-current="page"' : '' %>>
+        Residents<% if (locals.pendingAccounts) { %><span class="count" title="Accounts awaiting verification"><%= pendingAccounts %></span><% } %>
+      </a>
+      <a href="/staff/reports" <%- locals.active === 'reports' ? 'aria-current="page"' : '' %>>Reports</a>
+    </nav>
+    <form class="side__user" method="post" action="/logout">
+      <span><%= user.full_name %></span>
+      <button class="btn btn--ghost-light btn--sm">Log out</button>
+    </form>
+  </aside>
+  <main id="main" class="main">
+<%- include('flash') %>
